@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest List Admin | FIFA Watch Party</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-content">
+                <h1>FIFA Watch Party</h1>
+                <p class="subtitle">Guest List Management | Thrive, Atlanta</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-rsvps">0</span>
+                    <span class="stat-label">Total RSVPs</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-guests">0</span>
+                    <span class="stat-label">Total Guests</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="checked-in">0</span>
+                    <span class="stat-label">Checked In</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search by name, email, or phone...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="checked-in">Checked In</button>
+                <button class="filter-btn" data-filter="not-checked-in">Not Checked In</button>
+            </div>
+            <div class="action-buttons">
+                <button id="export-btn" class="action-btn">
+                    <span>📥</span> Export CSV
+                </button>
+                <button id="refresh-btn" class="action-btn">
+                    <span>🔄</span> Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="guest-list-container">
+            <table class="guest-table">
+                <thead>
+                    <tr>
+                        <th>Check In</th>
+                        <th>Confirmation #</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Guests</th>
+                        <th>RSVP Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="guest-list">
+                    <!-- Guest rows will be populated dynamically -->
+                </tbody>
+            </table>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">📋</div>
+                <h3>No RSVPs Yet</h3>
+                <p>RSVPs will appear here as guests register.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

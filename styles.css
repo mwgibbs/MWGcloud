@@ -1,0 +1,737 @@
+/* =============================================
+   FIFA Watch Party RSVP - Casamigos x Thrive
+   ============================================= */
+
+:root {
+    /* Casamigos-inspired color palette */
+    --primary-gold: #C9A962;
+    --primary-dark: #1A1A1A;
+    --secondary-dark: #2D2D2D;
+    --accent-gold: #E5C87D;
+    --text-light: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --success-green: #4CAF50;
+    --error-red: #E74C3C;
+    --background-gradient: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 50%, #1A1A1A 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--background-gradient);
+    min-height: 100vh;
+    color: var(--text-light);
+}
+
+/* =============================================
+   RSVP Form Styles
+   ============================================= */
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.header {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.sponsor-badge {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.sponsor-logo {
+    max-width: 200px;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+.sponsor-text {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: var(--text-light);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.event-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.fifa-icon {
+    font-size: 18px;
+}
+
+.event-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.detail-icon {
+    font-size: 20px;
+}
+
+/* Form Styles */
+.rsvp-form {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-light);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--secondary-dark);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 20px rgba(201, 169, 98, 0.2);
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A0A0A0' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+}
+
+.form-group select option {
+    background: var(--secondary-dark);
+    color: var(--text-light);
+}
+
+.form-group input.error,
+.form-group select.error {
+    border-color: var(--error-red);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: var(--accent-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--primary-gold);
+    color: var(--primary-gold);
+}
+
+.submit-btn.secondary:hover {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* =============================================
+   Confirmation Styles
+   ============================================= */
+
+.confirmation-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--success-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    margin: 0 auto 25px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.confirmation-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary-gold);
+}
+
+.confirmation-message {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.confirmation-details {
+    background: var(--secondary-dark);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: left;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.confirmation-details h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-gold);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201, 169, 98, 0.3);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .label {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.detail-row .value {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.event-reminder {
+    background: rgba(201, 169, 98, 0.1);
+    border: 1px solid var(--primary-gold);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.event-reminder .event-badge {
+    margin-bottom: 15px;
+}
+
+.event-reminder p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 5px 0;
+}
+
+/* =============================================
+   Admin Page Styles
+   ============================================= */
+
+.admin-body {
+    background: #0F0F0F;
+}
+
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    background: var(--secondary-dark);
+    border-radius: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-gold);
+    margin-bottom: 5px;
+}
+
+.header-content .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.header-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--primary-dark);
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.admin-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--secondary-dark);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+}
+
+.search-box .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    background: var(--secondary-dark);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    color: var(--text-light);
+}
+
+.filter-btn.active {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    background: transparent;
+    border: 2px solid var(--primary-gold);
+    border-radius: 8px;
+    color: var(--primary-gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: var(--primary-gold);
+    color: var(--primary-dark);
+}
+
+/* Guest Table */
+.guest-list-container {
+    background: var(--secondary-dark);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.guest-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.guest-table thead {
+    background: var(--primary-dark);
+}
+
+.guest-table th {
+    padding: 18px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary-gold);
+}
+
+.guest-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.3s ease;
+}
+
+.guest-table tbody tr:hover {
+    background: rgba(201, 169, 98, 0.05);
+}
+
+.guest-table td {
+    padding: 15px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.guest-table .check-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid var(--text-muted);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-table .check-btn:hover {
+    border-color: var(--success-green);
+    color: var(--success-green);
+}
+
+.guest-table .check-btn.checked {
+    background: var(--success-green);
+    border-color: var(--success-green);
+    color: white;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-badge.checked-in {
+    background: rgba(76, 175, 80, 0.2);
+    color: var(--success-green);
+}
+
+.status-badge.pending {
+    background: rgba(201, 169, 98, 0.2);
+    color: var(--primary-gold);
+}
+
+.guest-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-dark);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--primary-gold);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.empty-state p {
+    color: var(--text-muted);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-stats {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stat-card {
+        flex: 1;
+        min-width: 100px;
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .admin-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+    .filter-controls {
+        justify-content: center;
+    }
+
+    .action-buttons {
+        justify-content: center;
+    }
+
+    .guest-list-container {
+        overflow-x: auto;
+    }
+
+    .guest-table {
+        min-width: 800px;
+    }
+
+    .event-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 20px 0;
+    }
+
+    .sponsor-logo {
+        max-width: 150px;
+    }
+
+    .event-title {
+        font-size: 24px;
+    }
+
+    .event-badge {
+        font-size: 12px;
+        padding: 8px 20px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .submit-btn {
+        padding: 15px 25px;
+        font-size: 14px;
+    }
+
+    .confirmation-title {
+        font-size: 32px;
+    }
+
+    .stat-card {
+        padding: 12px 10px;
+    }
+
+    .stat-number {
+        font-size: 20px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA Watch Party RSVP | Casamigos x Thrive Atlanta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- RSVP Form Section -->
+        <div id="rsvp-section" class="section">
+            <header class="header">
+                <div class="sponsor-badge">Presented by</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Casamigos_logo.svg/320px-Casamigos_logo.svg.png" alt="Casamigos" class="sponsor-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <h2 class="sponsor-text" style="display:none;">CASAMIGOS</h2>
+            </header>
+
+            <main class="main-content">
+                <div class="event-badge">
+                    <span class="fifa-icon">⚽</span>
+                    <span>FIFA WATCH PARTY</span>
+                </div>
+
+                <h1 class="event-title">Join Us for the Game</h1>
+
+                <div class="event-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">📍</span>
+                        <span>Thrive, Atlanta, GA</span>
+                    </div>
+                </div>
+
+                <form id="rsvp-form" class="rsvp-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(555) 555-5555">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Number of Guests (including yourself)</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Select number of guests</option>
+                            <option value="1">1 (Just me)</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>RSVP Now</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </main>
+
+            <footer class="footer">
+                <p>Must be 21+ to attend. Please drink responsibly.</p>
+            </footer>
+        </div>
+
+        <!-- Confirmation Section -->
+        <div id="confirmation-section" class="section hidden">
+            <header class="header">
+                <div class="sponsor-badge">Presented by</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Casamigos_logo.svg/320px-Casamigos_logo.svg.png" alt="Casamigos" class="sponsor-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <h2 class="sponsor-text" style="display:none;">CASAMIGOS</h2>
+            </header>
+
+            <main class="main-content confirmation-content">
+                <div class="success-icon">✓</div>
+                <h1 class="confirmation-title">You're In!</h1>
+                <p class="confirmation-message">Your RSVP has been confirmed.</p>
+
+                <div class="confirmation-details">
+                    <h3>Confirmation Details</h3>
+                    <div class="detail-row">
+                        <span class="label">Name:</span>
+                        <span id="confirm-name" class="value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Email:</span>
+                        <span id="confirm-email" class="value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Phone:</span>
+                        <span id="confirm-phone" class="value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Party Size:</span>
+                        <span id="confirm-guests" class="value"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Confirmation #:</span>
+                        <span id="confirm-number" class="value"></span>
+                    </div>
+                </div>
+
+                <div class="event-reminder">
+                    <div class="event-badge">
+                        <span class="fifa-icon">⚽</span>
+                        <span>FIFA WATCH PARTY</span>
+                    </div>
+                    <p><strong>Location:</strong> Thrive, Atlanta, GA</p>
+                    <p>A confirmation email will be sent to your inbox.</p>
+                </div>
+
+                <button id="new-rsvp-btn" class="submit-btn secondary">
+                    <span>Submit Another RSVP</span>
+                </button>
+            </main>
+
+            <footer class="footer">
+                <p>Must be 21+ to attend. Please drink responsibly.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
